@@ -1,0 +1,38 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login do Admin</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="firebase-config.js"></script>
+</head>
+<body>
+  <div class="container pixel">
+    <h2>🔒 Login do Administrador</h2>
+    <input type="email" id="email" placeholder="Email do admin" /><br><br>
+    <input type="password" id="senha" placeholder="Senha" /><br><br>
+    <button onclick="login()">Entrar</button>
+    <p id="mensagem"></p>
+  </div>
+
+  <script>
+    function login() {
+      const email = document.getElementById("email").value;
+      const senha = document.getElementById("senha").value;
+      const msg = document.getElementById("mensagem");
+
+      firebase.auth().signInWithEmailAndPassword(email, senha)
+        .then(() => {
+          window.location.href = "avaliacao.html";
+        })
+        .catch((error) => {
+          msg.textContent = "Erro: " + error.message;
+        });
+    }
+  </script>
+</body>
+</html>
